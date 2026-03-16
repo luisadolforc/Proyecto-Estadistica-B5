@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto Estadístico B5B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-badge">Colegio Suizo Quetzaltenango · B5B</div>
+      <h1>Proyecto Estadístico Escolar</h1>
+      <p class="hero-copy">
+        Una visualización clara y moderna de los datos recolectados en todo el colegio,
+        desde <strong>Preschool</strong> hasta <strong>Secundaria</strong>.
+      </p>
+      <div class="hero-meta">
+        <div class="mini-pill"><span id="heroTotal">0</span> registros</div>
+        <div class="mini-pill">Rojo · Azul · Blanco</div>
+        <div class="mini-pill">Presentación interactiva</div>
+      </div>
+    </header>
+
+    <section class="intro card">
+      <div class="section-heading">
+        <span class="eyebrow">Introducción</span>
+        <h2>¿Quiénes somos y qué hicimos?</h2>
+      </div>
+      <p>
+        Somos la sección <strong>B5B</strong> del Colegio Suizo Quetzaltenango. Como parte de nuestro
+        proyecto de estadística, recopilamos datos de estudiantes de distintas etapas académicas del colegio
+        para organizarlos, analizarlos y presentarlos de una manera visual, ordenada y creativa.
+      </p>
+      <p>
+        Este sitio resume la información recolectada y permite explorarla por nivel educativo para observar
+        cantidades, promedios y distribución de datos como edad, estatura, peso y talla de zapato.
+      </p>
+    </section>
+
+    <section class="controls card">
+      <div class="section-heading">
+        <span class="eyebrow">Exploración</span>
+        <h2>Selecciona un nivel</h2>
+      </div>
+      <div class="level-switch" id="levelSwitch">
+        <button class="level-btn active" data-level="Todos">Todos</button>
+        <button class="level-btn" data-level="Preschool">Preschool</button>
+        <button class="level-btn" data-level="Primaria">Primaria</button>
+        <button class="level-btn" data-level="Secundaria">Secundaria</button>
+      </div>
+
+      <div class="metric-toolbar">
+        <span class="metric-label">Métrica destacada:</span>
+        <div class="metric-buttons" id="metricButtons">
+          <button class="metric-btn active" data-metric="age">Edad</button>
+          <button class="metric-btn" data-metric="height_m">Estatura</button>
+          <button class="metric-btn" data-metric="weight_lb">Peso</button>
+          <button class="metric-btn" data-metric="shoe_size">Talla de zapato</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-grid" id="statsGrid">
+      <article class="stat-card">
+        <span class="stat-label">Estudiantes mostrados</span>
+        <strong id="totalCount">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Promedio de edad</span>
+        <strong id="avgEdad">-</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Promedio de estatura</span>
+        <strong id="avgEstatura">-</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Promedio de peso</span>
+        <strong id="avgPeso">-</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Promedio de talla</span>
+        <strong id="avgTalla">-</strong>
+      </article>
+    </section>
+
+    <section class="card chart-card">
+      <div class="section-heading inline">
+        <div>
+          <span class="eyebrow">Resumen visual</span>
+          <h2 id="chartTitle">Promedio por grado</h2>
+        </div>
+        <div class="legend">
+          <span class="dot red"></span> Nivel seleccionado
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <div id="barChart" class="bar-chart"></div>
+      </div>
+    </section>
+
+    <section class="card summary-card">
+      <div class="section-heading">
+        <span class="eyebrow">Vista por grado</span>
+        <h2>Resumen rápido del nivel seleccionado</h2>
+      </div>
+      <div id="gradeSummary" class="grade-summary"></div>
+    </section>
+
+    <section class="card table-card">
+      <div class="table-top">
+        <div>
+          <span class="eyebrow">Base de datos</span>
+          <h2>Listado de registros</h2>
+        </div>
+        <input type="text" id="searchInput" placeholder="Buscar por grado o ID..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nivel</th>
+              <th>Grado</th>
+              <th>Edad</th>
+              <th>Estatura (m)</th>
+              <th>Peso (lb)</th>
+              <th>Talla</th>
+            </tr>
+          </thead>
+          <tbody id="dataBody"></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="tableInfo">Mostrando 0 registros</span>
+      </div>
+    </section>
+
+    <footer class="footer footer-note">
+      <p><strong>Aclaración:</strong> Para fines de visualización del proyecto, algunos datos faltantes fueron completados mediante estimación estadística por grupo, manteniendo la estructura general de la base. Proyecto de Estadística · B5B · Colegio Suizo Quetzaltenango.</p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
